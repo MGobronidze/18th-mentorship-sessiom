@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS ასინქრონული სწავლება: ამინდის აპლიკაცია</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-container">
+
+  <div class="card">
+        <h1 class="title">🌦️ ამინდის მონაცემების აღება</h1>
+        <p class="subtitle">ისწავლეთ **Promises**, **Async/await**, **Fetch API** და **JSON**-ის დამუშავება.</p>
+
+        <!-- API გასაღების და ქალაქის შეყვანა -->
+        <div class="input-group">
+            <input type="text" id="city-input" placeholder="შეიყვანეთ ქალაქის სახელი (მაგ. Tbilisi)" value="Tbilisi"
+                   class="text-input">
+
+            <!--
+                !!! უსაფრთხოების წესი: API გასაღები არ უნდა იყოს hardcode-ირებული.
+                თუ ამ ფაილს ინახავთ Git-ში, 'value' უნდა იყოს ცარიელი ან ჩატვირთული იყოს გარემოს ცვლადიდან!
+            -->
+            <input type="text" id="api-key-input" placeholder="შეიყვანეთ თქვენი OpenWeatherMap API გასაღები" value=""
+                   class="text-input api-key">
+        </div>
+
+        <!-- სინტაქსის არჩევა -->
+        <div class="radio-container">
+            <div class="radio-title">აირჩიეთ სინტაქსი:</div>
+
+            <label class="radio-label">
+                <input type="radio" name="fetch-method" value="promises" id="method-promises" checked>
+                <span>.then() / .catch() (Promises)</span>
+            </label>
+
+            <label class="radio-label">
+                <input type="radio" name="fetch-method" value="asyncawait" id="method-asyncawait">
+                <span>async / await</span>
+            </label>
+        </div>
+
+        <!-- ღილაკი -->
+        <button id="fetch-button"
+                class="fetch-button"
+                onclick="handleFetch()">
+            მონაცემების აღება
+        </button>
+
+        <!-- შედეგების ჩვენების არე -->
+        <div class="results-section">
+            <h2>📊 შედეგი</h2>
+            <div id="results-display" class="results-display info">
+                აქ გამოჩნდება მონაცემები ან შეცდომის შეტყობინება.
+            </div>
+        </div>
+
+        <!-- კოდის ახსნა -->
+        <div class="explanation-box">
+            <h3>📖 კონცეფციები ასახსნელად:</h3>
+            <ul>
+                <li>**Fetch API:** გამოიყენება ქსელური მოთხოვნის გასაგზავნად. ის აბრუნებს **Promise**-ს.</li>
+                <li>**Promise:** ობიექტი, რომელიც წარმოადგენს ასინქრონული ოპერაციის საბოლოო დასრულებას (ან წარუმატებლობას).</li>
+                <li>**.then() / .catch():** Promise-ის მეთოდებია. `.then()` ამუშავებს წარმატებულ შედეგს, `.catch()` - შეცდომას.</li>
+                <li>**res.json():** ესეც აბრუნებს Promise-ს! ის პასუხის (Response) ნაკადს გარდაქმნის **JSON** ფორმატის მონაცემებად (JavaScript Object).</li>
+                <li>**async / await:** სინტაქსური შაქარი (Syntactic Sugar) Promise-ის ჯაჭვის (Promise Chain) უფრო ლამაზად და სინქრონულად წასაკითხად. `await` მუშაობს მხოლოდ `async` ფუნქციის შიგნით.</li>
+            </ul>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
